@@ -33,6 +33,20 @@ router.get('/', async function(req,res) {
     }
 })
 
+/*Display Login Page (testing)*/
+router.get('/login', function(req,res) {
+    res.render('login', {
+        title: 'Login'
+    });
+});
+
+/*Display Register page (testing)*/
+router.get('/register', function(req,res) {
+    res.render('register', {
+        title: 'Register'
+    });
+});
+
 /* Events Dashboard */
 router.get('/events', function(req, res) {
 
