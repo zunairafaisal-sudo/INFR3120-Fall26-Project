@@ -5,9 +5,14 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var session = require('express-session');
+var flash = require('connect-flash');
+var passport = require('passport');
 
 
 require('./config/mongoose')();
+
+const User = require('./models/user');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -24,6 +29,33 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+//Session middleware 
+app.use(
+    session({
+      secret: process.env.SESSION_SECRET || 'campus-connect-dev-secret',
+      resave: false,
+      saveUninitialized: false
+    })
+);
+
+//Flash messages middleware
+app.use(flash());
+
+// Initialize Passport and restore authentication
+app.use(passport.initialize());
+app.use(passport.session());
+
+//Configure local authentication using User model
+passport.use(User.createStrategy());
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+
+//Accept user to all EJS views with dynamic navigation and displayName
+app.use(function(req, res, next) {
+  res.locals.user = req.user || null;
+  next();
+});
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
