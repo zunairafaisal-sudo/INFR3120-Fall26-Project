@@ -39,7 +39,8 @@ router.get('/', async function(req,res) {
 /*Display Login Page (testing)*/
 router.get('/login', function(req,res) {
     res.render('login', {
-        title: 'Login'
+        title: 'Login',
+        messages: req.flash('error')
     });
 });
 
@@ -90,6 +91,9 @@ router.post('/register', async function(req, res, next) {
         } else {
             req.flash('registerMessage', err.message || 'Unable to register account.')
         }
+
+        // Redirect back to /register
+        return res.redirect('/register');
     }
 });
 
