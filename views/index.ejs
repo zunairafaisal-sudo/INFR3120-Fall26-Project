@@ -29,8 +29,10 @@
     <h3>Upcoming Events</h3>
     <!--If statement to check through events, then list each events details-->
     <% if (upcomingEvents && upcomingEvents.length > 0) { %>
+        <!-- Bootstrap responsive table-->
         <div class="table-responsive">
             <table class="table table-striped table-hover align-middle events-table">
+                <!--Head containing title labels for each piece of information-->
                 <thead>
                     <tr>
                         <th>Event Name</th>
@@ -41,6 +43,7 @@
                         
                     </tr>
                 </thead>
+                <!-- Body containing information pulled from MongoDB recorded events-->
                 <tbody>
                     <% upcomingEvents.forEach(function(event) { %>
                         <tr>
