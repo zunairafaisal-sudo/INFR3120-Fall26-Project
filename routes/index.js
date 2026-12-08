@@ -21,7 +21,7 @@ router.get('/create', (req, res) => {
 router.get('/', async function(req,res) {
     try {
         /*Waits to find events to list, limit of two events*/
-        const events = await Event.find().limit(2);
+        const events = await Event.find().limit(4);
         res.render('index', {
             title: 'Campus Connect',
             upcomingEvents: events
